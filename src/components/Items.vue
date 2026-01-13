@@ -1,10 +1,10 @@
 <template>
-    <h1>singleItem</h1>
+    <h1>Items</h1>
 
     <em v-if="loading">Loading item...</em>
 
         <ul v-if="items.length">
-            <li v-for="item in items" :key="items.item_id">
+            <li v-for="item in items" :key="item.item_id">
                 <router-link :to="'/item/' + item.item_id">
                     {{ item.name + ' by ' + item.first_name}} 
                 </router-link>
@@ -28,12 +28,16 @@
             }
         },
         mounted(){
-            coreService.ssingleItem()
+            coreService.singleItem()
             .then(items => {
                 this.items = items
                 this.loading = false
             })
-            .catch(error => this.error = error)
+            .catch(error => {
+                this.error = error
+                this.loading = false
+            })
+
         }
     }
 </script>
