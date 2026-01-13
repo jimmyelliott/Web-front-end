@@ -1,84 +1,64 @@
 <template>
-  <div>
-    <h1>Create Account</h1>
+    <div>
+        <h1>Create Account</h1>
 
-    <form @submit.prevent="handleSubmit">
-      <label>First name:</label>
-      <input v-model="first_name" />
-      <br /><br />
+        <form @submit.prevent="createAccount">
+            <div>
+                <label>First name:</label>
+                <input v-model="first_name" required />
+            </div>
 
-      <label>Last name:</label>
-      <input v-model="last_name" />
-      <br /><br />
+            <div>
+                <label>Last name:</label>
+                <input v-model="last_name" required />
+            </div>
 
-      <label>Email:</label>
-      <input type="email" v-model="email" />
-      <br /><br />
+            <div>
+                <label>Email:</label>
+                <input type="email" v-model="email" required />
+            </div>
 
-      <label>Password:</label>
-      <input type="password" v-model="password" />
-      <br /><br />
+            <div>
+                <label>Password:</label>
+                <input type="password" v-model="password" required />
+            </div>
 
-      <button>Create account</button>
+            <button>Create account</button>
+        </form>
 
-      <p v-if="error" style="color:red">{{ error }}</p>
-      <p v-if="success" style="color:green">{{ success }}</p>
-    </form>
-  </div>
+        <p v-if="error" style="color:red">{{ error }}</p>
+    </div>
 </template>
 
 <script>
+import { coreService } from "../services/core.service";
+
 export default {
-  data() {
-    return {
-      first_name: "",
-      last_name: "",
-      email: "",
-      password: "",
-      error: "",
-      success: ""
-    }
-  },
-  methods: {
-    async handleSubmit() {
-      this.error = ""
-      this.success = ""
-
-      if (!this.first_name || !this.last_name || !this.email || !this.password) {
-        this.error = "All fields are required"
-        return
-      }
-
-      try {
-        const res = await fetch("http://localhost:3333/users", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            first_name: this.first_name,
-            last_name: this.last_name,
-            email: this.email,
-            password: this.password
-          })
-        })
-
-        if (!res.ok) {
-          const body = await res.json()
-          this.error = body.error_message || "Account creation failed"
-          return
+    data() {
+        return {
+            first_name: "",
+            last_name: "",
+            email: "",
+            password: "",
+            error: ""
+        };
+    },
+    methods: {
+        createAccount() {
+            coreService.createAccount(
+                this.first_name,
+                this.last_name,
+                this.email,
+                this.password
+            )
+            .then(() => {
+                this.$router.push("/login");
+            })
+            .catch(err => {
+                this.error = err;
+            });
         }
-
-        this.success = "Account created successfully!"
-        this.first_name = ""
-        this.last_name = ""
-        this.email = ""
-        this.password = ""
-
-      } catch (err) {
-        this.error = "Server not available"
-      }
     }
-  }
-}
+
+};
 </script>

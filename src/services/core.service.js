@@ -1,5 +1,28 @@
 const API_URL = "http://localhost:3333";
 
+const createAccount = (first_name, last_name, email, password) => {
+    return fetch(`${API_URL}/users`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            first_name,
+            last_name,
+            email,
+            password
+        })
+    })
+    .then(async response => {
+        if (response.status === 201) {
+            return response.json();
+        }
+
+        const err = await response.json();
+        throw err.error_message || "Account creation failed";
+    });
+};
+
 const searchItems = () => {
     return fetch(`${API_URL}/search`)
     .then((response) => {
@@ -19,15 +42,18 @@ const searchItems = () => {
 }
 
 const SingleItem = (item_id) => {
-    return fetch(`http://localhost:3333/item/${item_id}`)
-        .then(res => {
-            if (res.status === 200) return res.json()
-            throw "Invalid item"
-        })
-}
+    return fetch(`${API_URL}/item/${item_id}`)
+        .then(response => {
+            if (response.status === 200) {
+                return response.json();
+            }
+            throw "Invalid item";
+        });
+};
 
 
 export const coreService  = {
+    createAccount,
     searchItems,
     SingleItem,
 }
