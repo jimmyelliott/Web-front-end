@@ -96,6 +96,42 @@ const SingleItem = (item_id) => {
         });
 };
 
+const createItem = (name, description, starting_bid, end_date) => {
+    const token = localStorage.getItem("session_token");
+
+    if (!token) {
+        return Promise.reject("You must be logged in to create an item");
+    }
+
+    return fetch(`${API_URL}/item`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-Authorization": token
+        },
+        body: JSON.stringify({
+            name,
+            description,
+            starting_bid,
+            end_date
+        })
+    })
+    .then(async response => {
+        if (response.status === 201) {
+            return response.json();
+        }
+
+        const text = await response.text();
+        let message;
+        try {
+            message = JSON.parse(text).error_message;
+        } catch {
+            message = text || "Item creation failed";
+        }
+        throw message;
+    });
+};
+
 const bidOnItem = (item_id, amount) => {
     const token = localStorage.getItem("session_token");
 
@@ -139,4 +175,5 @@ export const coreService  = {
     searchItems,
     SingleItem,
     bidOnItem,
+    createItem,
 }

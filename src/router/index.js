@@ -8,6 +8,7 @@ import About from '../pages/About.vue'
 import CreateAccount from "../pages/CreateAccount.vue"
 import Welcome from "../pages/Welcome.vue"
 import SingleItem from '../pages/SingleItem.vue'
+import CreateItem from '../pages/CreateItem.vue'
 import NotFound from "../pages/notFound.vue"
 
 
@@ -20,6 +21,7 @@ const routes = [
   { path: '/register', component: CreateAccount },
   { path: "/welcome", component: Welcome },
   { path: "/item/:item_id", component: SingleItem},
+  { path: "/create-item", component: CreateItem },
   { path: '/:pathMatch(.*)*', component: NotFound }
 ]
 

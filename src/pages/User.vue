@@ -35,6 +35,15 @@
       <p v-else>No ended auctions.</p>
     </div>
   </div>
+  <!-- Create Item button -->
+  <div v-if="user">
+    <h2>Create a New Item</h2>
+    <router-link to="/create-item">
+      <div style="padding: 1rem; border: 1px solid #007bff; border-radius: 5px; width: fit-content; cursor: pointer; color: #007bff;">
+        Click here to create a new item
+      </div>
+    </router-link>
+  </div>
 </template>
 
 <script>
