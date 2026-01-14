@@ -1,15 +1,26 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import Home from '../Home.vue'
-import About from '../About.vue'
-import CreateAccount from "../CreateAccount.vue"
+import Home from '../pages/Home.vue'
+import Login from '../pages/Login.vue'
+import User from "../pages/User.vue";
+import About from '../pages/About.vue'
+import CreateAccount from "../pages/CreateAccount.vue"
+import Welcome from "../pages/Welcome.vue";
+import SingleItem from '../pages/SingleItem.vue'
+import NotFound from "../pages/notFound.vue"
 
 
 const routes = [
   { path: '/', component: Home },
+  { path: '/login', component: Login },
+  { path: "/user", component: User},
   { path: '/about', component: About },
   { path: '/register', component: CreateAccount },
+  { path: "/welcome", component: Welcome },
+  { path: "/item/:item_id", component: SingleItem},
+  { path: '/:pathMatch(.*)*', component: NotFound }
 ]
+
 
 const router = createRouter({
   history: createWebHistory(),

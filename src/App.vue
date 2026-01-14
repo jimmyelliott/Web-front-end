@@ -1,16 +1,43 @@
 <template>
-    <div id="app-container">
-        <div id="nav">
+    <div>
+        <nav>
             <router-link to="/"> Home </router-link>
-            <router-link to="/about"> About </router-link>
-            <router-link to="/register"> Register </router-link>
-            
-        </div>
+            <router-link to="/login"> Login </router-link>
 
-        <router-view/>
+            <!-- Only visible when logged in -->
+            <router-link v-if="loggedIn" to="/user">
+                User
+            </router-link>
+
+            <router-link to="/items"> Items </router-link>
+            <router-link to="/register"> Register </router-link>
+        </nav>
+
+        <router-view />
     </div>
 </template>
 
-<style scoped>
+<script>
+export default {
+    name: "App",
+    data() {
+        return {
+            loggedIn: !!localStorage.getItem("token")
+        };
+    },
+    mounted() {
+        window.addEventListener("storage", this.syncAuth);
+    },
+    beforeUnmount() {
+        window.removeEventListener("storage", this.syncAuth);
+    },
+    methods: {
+        syncAuth() {
+            this.loggedIn = !!localStorage.getItem("token");
+        }
+    }
+};
+</script>
 
+<style scoped>
 </style>

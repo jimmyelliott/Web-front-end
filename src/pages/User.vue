@@ -1,0 +1,71 @@
+<template>
+    <div>
+        <h1>User Profile</h1>
+
+        <p v-if="loading">Loading user…</p>
+        <p v-if="error" style="color: red;">{{ error }}</p>
+
+        <div v-if="user">
+            <p><strong>User ID:</strong> {{ user.user_id }}</p>
+            <p><strong>First name:</strong> {{ user.first_name }}</p>
+            <p><strong>Last name:</strong> {{ user.last_name }}</p>
+
+            <h2>Selling</h2>
+            <ul v-if="user.selling.length">
+                <li v-for="item in user.selling" :key="item.item_id">
+                    {{ item.name }} — {{ item.description }}
+                </li>
+            </ul>
+            <p v-else>Not selling any items.</p>
+
+            <h2>Bidding on</h2>
+            <p v-if="!user.bidding_on.length">No active bids.</p>
+
+            <h2>Auctions ended</h2>
+            <p v-if="!user.auctions_ended.length">No ended auctions.</p>
+        </div>
+    </div>
+</template>
+
+<script>
+import { coreService } from "../services/core.service";
+
+export default {
+    name: "User",
+    data() {
+        return {
+            user: null,
+            loading: true,
+            error: ""
+        };
+    },
+    mounted() {
+        const userId = localStorage.getItem("user_id");
+
+        if (!userId) {
+            this.error = "You are not logged in";
+            this.loading = false;
+            return;
+        }
+
+        coreService
+            .getUserProfile(userId)
+            .then(user => {
+                this.user = user;
+            })
+            .catch(err => {
+                this.error = err;
+            })
+            .finally(() => {
+                this.loading = false;
+            });
+    }
+};
+</script>
+
+<style scoped>
+h2 {
+    margin-top: 1.5rem;
+}
+</style>
+
