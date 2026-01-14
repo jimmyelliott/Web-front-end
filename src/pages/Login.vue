@@ -36,7 +36,9 @@ export default {
             coreService.login(this.email, this.password)
                 .then(({ user_id, token }) => {
                     localStorage.setItem("user_id", user_id);
-                    localStorage.setItem("session_token", token);
+                    localStorage.setItem("token", token);
+                    window.dispatchEvent(new Event("storage"));
+
 
                     this.$router.push("/welcome");
                 })
