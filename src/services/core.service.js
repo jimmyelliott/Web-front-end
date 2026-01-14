@@ -53,23 +53,20 @@ const logout = () => {
     return fetch("http://localhost:3333/logout", {
         method: "POST",
         headers: {
-            "X-Authorization": localStorage.getItem("token")
+            "X-Authorization": localStorage.getItem("session_token")
         }
     });
 };
 
-
-const getUserProfile = (user_id) => {
-    return fetch(`http://localhost:3333/users/${user_id}`)
-        .then(res => {
-            if (res.status !== 200) {
-                throw "Failed to load user profile";
-            }
-            return res.json();
-        });
+export const getUserProfile = (user_id) => {
+  return fetch(`http://localhost:3333/users/${user_id}`)
+    .then(res => {
+      if (!res.ok) {
+        throw new Error(`Failed to load user profile: ${res.status}`);
+      }
+      return res.json();
+    });
 };
-
-
 
 const searchItems = () => {
     return fetch(`${API_URL}/search`)
@@ -112,19 +109,26 @@ const bidOnItem = (item_id, amount) => {
             "Content-Type": "application/json",
             "X-Authorization": token
         },
-        body: JSON.stringify({
-            amount: amount
-        })
+        body: JSON.stringify({ amount })
     })
     .then(async response => {
         if (response.status === 201) {
             return response.json();
         }
 
-        const err = await response.json();
-        throw err.error_message || "Bid failed";
+        // Safely read text if JSON parsing fails
+        const text = await response.text();
+        let message;
+        try {
+            message = JSON.parse(text).error_message;
+        } catch {
+            message = text || "Bid failed";
+        }
+
+        throw message;
     });
 };
+
 
 
 export const coreService  = {

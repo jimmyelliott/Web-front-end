@@ -24,28 +24,31 @@
 import { coreService } from "../services/core.service";
 
 export default {
-    data() {
-        return {
-            email: "",
-            password: "",
-            error: ""
-        };
-    },
-    methods: {
-        login() {
-            coreService.login(this.email, this.password)
-                .then(({ user_id, token }) => {
-                    localStorage.setItem("user_id", user_id);
-                    localStorage.setItem("token", token);
-                    window.dispatchEvent(new Event("storage"));
+  data() {
+    return {
+      email: "",
+      password: "",
+      error: ""
+    };
+  },
+  methods: {
+    login() {
+      coreService.login(this.email, this.password)
+        .then(({ user_id, token }) => {
+          // ✅ Save token and user_id consistently
+          localStorage.setItem("session_token", token);
+          localStorage.setItem("user_id", user_id);
 
+          // Trigger sync in App.vue
+          window.dispatchEvent(new Event("storage"));
 
-                    this.$router.push("/welcome");
-                })
-                .catch(err => {
-                    this.error = err;
-                });
-        }
+          this.$router.push("/welcome");
+        })
+        .catch(err => {
+          this.error = err;
+        });
     }
+  }
 };
 </script>
+

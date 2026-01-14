@@ -2,10 +2,11 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from '../pages/Home.vue'
 import Login from '../pages/Login.vue'
-import User from "../pages/User.vue";
+import User from "../pages/User.vue"
+import UserInfo from "../pages/UserInfo.vue"
 import About from '../pages/About.vue'
 import CreateAccount from "../pages/CreateAccount.vue"
-import Welcome from "../pages/Welcome.vue";
+import Welcome from "../pages/Welcome.vue"
 import SingleItem from '../pages/SingleItem.vue'
 import NotFound from "../pages/notFound.vue"
 
@@ -14,6 +15,7 @@ const routes = [
   { path: '/', component: Home },
   { path: '/login', component: Login },
   { path: "/user", component: User},
+  { path: "/userinfo", component: UserInfo},
   { path: '/about', component: About },
   { path: '/register', component: CreateAccount },
   { path: "/welcome", component: Welcome },
