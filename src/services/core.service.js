@@ -165,6 +165,81 @@ const bidOnItem = (item_id, amount) => {
     });
 };
 
+const getItemQuestions = (item_id) => {
+    return fetch(`${API_URL}/item/${item_id}/question`)
+        .then(async response => {
+            if (response.ok) return response.json();
+
+            // Handle text-only errors
+            const text = await response.text();
+            try {
+                return JSON.parse(text);
+            } catch {
+                throw text || "Failed to load questions";
+            }
+        });
+};
+
+const answerQuestion = (question_id, answer_text) => {
+    const token = localStorage.getItem("session_token");
+
+    if (!token) {
+        return Promise.reject("You must be logged in to answer questions");
+    }
+
+    return fetch(`${API_URL}/question/${question_id}`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-Authorization": token
+        },
+        body: JSON.stringify({ answer_text })
+    })
+    .then(async response => {
+        if (response.ok) {
+            return response.json();
+        }
+
+        const text = await response.text();
+        let message;
+        try {
+            message = JSON.parse(text).error_message;
+        } catch {
+            message = text || "Answer failed";
+        }
+
+        throw message;
+    });
+};
+
+const askQuestion = (item_id, question_text) => {
+  const token = localStorage.getItem("session_token");
+
+  if (!token) {
+    return Promise.reject("You must be logged in to ask a question");
+  }
+
+  return fetch(`${API_URL}/item/${item_id}/question`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Authorization": token
+    },
+    body: JSON.stringify({ question_text })
+  })
+  .then(async response => {
+    if (response.ok) return response.json();
+
+    const text = await response.text();
+    let message;
+    try {
+      message = JSON.parse(text).error_message;
+    } catch {
+      message = text || "Submit question failed";
+    }
+    throw message;
+  });
+};
 
 
 export const coreService  = {
@@ -176,4 +251,7 @@ export const coreService  = {
     SingleItem,
     bidOnItem,
     createItem,
+    getItemQuestions,
+    answerQuestion,
+    askQuestion,
 }

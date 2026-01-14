@@ -37,6 +37,13 @@
         </form>
       </div>
 
+      <div v-if="item">
+          <router-link :to="`/item/${item.item_id}/questions`">
+              <button>View Questions</button>
+          </router-link>
+      </div>
+
+
       <!-- Message if not logged in -->
       <p v-else><em>You must be logged in to place a bid</em></p>
 

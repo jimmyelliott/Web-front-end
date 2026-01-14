@@ -5,7 +5,7 @@
     <p v-if="loading">Loading user…</p>
     <p v-if="error" style="color: red;">{{ error }}</p>
 
-    <div v-if="user">
+    <div v-if="user && !loading">
       <p><strong>User ID:</strong> {{ user.user_id }}</p>
       <p><strong>First name:</strong> {{ user.first_name }}</p>
       <p><strong>Last name:</strong> {{ user.last_name }}</p>
@@ -13,7 +13,9 @@
       <h2>Selling</h2>
       <ul v-if="user.selling.length">
         <li v-for="item in user.selling" :key="item.item_id">
-          {{ item.name }} — {{ item.description }}
+          <router-link :to="`/item/${item.item_id}`">
+            {{ item.name }} — {{ item.description }}
+          </router-link>
         </li>
       </ul>
       <p v-else>Not selling any items.</p>
@@ -21,7 +23,9 @@
       <h2>Bidding on</h2>
       <ul v-if="user.bidding_on.length">
         <li v-for="item in user.bidding_on" :key="item.item_id">
-          {{ item.name }} — {{ item.description }}
+          <router-link :to="`/item/${item.item_id}`">
+            {{ item.name }} — {{ item.description }}
+          </router-link>
         </li>
       </ul>
       <p v-else>No active bids.</p>
@@ -29,19 +33,18 @@
       <h2>Auctions ended</h2>
       <ul v-if="user.auctions_ended.length">
         <li v-for="item in user.auctions_ended" :key="item.item_id">
-          {{ item.name }} — {{ item.description }}
+          <router-link :to="`/item/${item.item_id}`">
+            {{ item.name }} — {{ item.description }}
+          </router-link>
         </li>
       </ul>
       <p v-else>No ended auctions.</p>
     </div>
   </div>
-  <!-- Create Item button -->
-  <div v-if="user">
-    <h2>Create a New Item</h2>
+    <!-- CREATE ITEM LINK -->
+  <div style="margin: 1rem 0;">
     <router-link to="/create-item">
-      <div style="padding: 1rem; border: 1px solid #007bff; border-radius: 5px; width: fit-content; cursor: pointer; color: #007bff;">
-        Click here to create a new item
-      </div>
+      <button>Create New Item</button>
     </router-link>
   </div>
 </template>
@@ -85,5 +88,11 @@ export default {
 <style scoped>
 h2 {
   margin-top: 1.5rem;
+}
+ul {
+  padding-left: 1rem;
+}
+li {
+  margin-bottom: 0.5rem;
 }
 </style>
