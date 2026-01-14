@@ -36,9 +36,28 @@
                 <strong>Ends:</strong>
                 {{ new Date(item.end_date).toLocaleString() }}
             </p>
+
+            <!-- ✅ Bid form -->
+            <div v-if="isLoggedIn">
+                <h3>Place a bid</h3>
+
+                <form @submit.prevent="submitBid">
+                    <input
+                        type="number"
+                        v-model.number="bidAmount"
+                        placeholder="Enter bid amount"
+                        required
+                    />
+                    <button>Bid</button>
+                </form>
+            </div>
+
+            <p v-else>
+                <em>You must be logged in to place a bid</em>
+            </p>
         </div>
 
-        <div v-if="error">{{ error }}</div>
+        <div v-if="error" style="color:red">{{ error }}</div>
     </div>
 </template>
 
@@ -50,8 +69,14 @@ export default {
         return {
             item: null,
             error: "",
-            loading: true
+            loading: true,
+            bidAmount: null
         };
+    },
+    computed: {
+        isLoggedIn() {
+            return !!localStorage.getItem("session_token");
+        }
     },
     mounted() {
         const item_id = this.$route.params.item_id;
@@ -65,7 +90,26 @@ export default {
                 this.error = err;
                 this.loading = false;
             });
+    },
+    methods: {
+        submitBid() {
+            const item_id = this.$route.params.item_id;
+
+            coreService.bidOnItem(item_id, this.bidAmount)
+                .then(() => {
+                    // Reload item to show updated bid
+                    return coreService.SingleItem(item_id);
+                })
+                .then(item => {
+                    this.item = item;
+                    this.bidAmount = null;
+                })
+                .catch(err => {
+                    this.error = err;
+                });
+        }
     }
 };
 </script>
+
 
